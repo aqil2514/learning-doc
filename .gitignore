@@ -1,0 +1,5 @@
+# Hasil build Rust
+target/
+
+# Data tes to-do CLI
+tasks.json
