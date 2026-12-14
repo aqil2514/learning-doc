@@ -34,10 +34,10 @@ Centang setelah **kamu sendiri** menyelesaikannya.
 - [x] Test untuk kasus tidak ada yang cocok
 
 ### Tahap 6: clap dan regex
-- [ ] Parsing argumen dengan `clap`
-- [ ] Pencarian dengan `regex`
-- [ ] Custom error `enum` dan trait `From`
+- [x] Parsing argumen dengan `clap`
+- [x] Pencarian dengan `regex`
+- [x] Custom error `enum` dan trait `From`
 
 ### Tahap 7: Rapikan
-- [ ] Memecah kode ke modul
-- [ ] `cargo clippy` bersih dan `cargo fmt` diterapkan
+- [x] Memecah kode ke modul
+- [x] `cargo clippy` bersih dan `cargo fmt` diterapkan

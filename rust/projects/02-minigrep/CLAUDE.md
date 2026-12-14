@@ -61,3 +61,19 @@ Checklist ada di [README.md](README.md). Checklist hanya disimpan di sana.
 - Ubah loop `search_text` jadi rantai iterator (`enumerate`/`filter`/`map`/`collect`).
 
 **Berikutnya:** Tahap 6 (`clap` dengan `default-features = false`, `regex`, trait `From`).
+
+### 2026-12-14 (lanjutan): project selesai
+**Selesai:** Tahap 6–7. `clap` derive dengan deskripsi `--help`; pencarian `regex` lewat `RegexBuilder` (`-i`); `From<regex::Error>`; `word` diganti `pattern`; 4 unit test lolos dan tidak lagi membaca file; `clippy` dan `fmt` bersih.
+
+**Pemahaman baru:**
+- `From` cocok kalau semua data variant bisa didapat dari error aslinya; kalau butuh konteks (misal path), pakai `map_err`.
+- Tipe error dibaca dari tanda tangan fungsi (`Result<T, E>`).
+- Opsi huruf besar/kecil diserahkan ke `RegexBuilder`; mengecilkan pola mengubah arti `\D`, `\B`, `\S`.
+
+**Perlu diulang di project berikutnya:** iterator (`filter`/`map`/`collect`), baru sedikit dipakai.
+
+**Utang opsional (semua utang di catatan atas yang tidak disebut di sini sudah lunas):**
+- Test pola tidak valid (`(` menghasilkan `is_err()`).
+- Loop `search_text` jadi rantai iterator.
+- Pesan saat tidak ada baris yang cocok.
+- Simpan `regex::Error` asli di `RegexError`, bukan `String`.

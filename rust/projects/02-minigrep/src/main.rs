@@ -1,4 +1,4 @@
-use crate::{command::parse_args, file::read_file};
+use clap::Parser;
 
 mod command;
 mod errors;
@@ -13,12 +13,10 @@ fn main() {
 }
 
 fn run() -> Result<(), errors::AppError> {
-    let args: Vec<String> = std::env::args().collect();
+    let command = command::Cli::parse();
 
-    let command = parse_args(&args)?;
-
-    let full_text = read_file(&command.path)?;
-    let result = search::search_text(&full_text, &command.word, command.ignore_case);
+    let full_text = file::read_file(&command.path)?;
+    let result = search::search_text(&full_text, &command.pattern, command.ignore_case)?;
 
     for (i, text) in result {
         println!("{i}. {text}")
