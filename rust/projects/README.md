@@ -7,11 +7,12 @@ Kumpulan project kecil untuk belajar Rust, dikerjakan satu per satu dari yang pa
 | Folder | Project | Konsep utama | Status |
 |---|---|---|---|
 | [01-todo-cli](01-todo-cli/) | To-do list CLI | `struct`, `enum`, `Result`, `serde`, `clap`, modul, unit test | Selesai (2026-12-13), tahap 9 opsional dilewati |
+| [02-minigrep](02-minigrep/) | Mini `grep` | lifetime, trait, generics, `clap`, `regex` | Sedang dikerjakan (mulai 2026-12-14) |
 
 ## Urutan Belajar
 
 1. To-do list CLI (selesai)
-2. Mini `grep` (`minigrep`) (berikutnya)
+2. Mini `grep` (`minigrep`) (sedang dikerjakan)
 3. Expense tracker dengan SQLite
 4. REST API dengan Axum atau Actix
 

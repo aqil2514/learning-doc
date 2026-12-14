@@ -1,0 +1,10 @@
+Catatan belajar minggu ini
+Hari ini aku mulai belajar rust lagi.
+Compiler rust cerewet, tapi pesannya membantu.
+Rust punya konsep ownership dan borrowing.
+
+Besok mau latihan membaca file.
+Jangan lupa istirahat dan minum air.
+RUST ditulis huruf besar semua di baris ini.
+Kata trust juga mengandung rust, lho.
+Python dan Java sudah pernah dipelajari.
