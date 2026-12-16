@@ -43,9 +43,9 @@ Centang setelah **kamu sendiri** menyelesaikannya.
 - [x] Perintah `add` dengan parameter SQL yang aman
 
 ### Tahap 3: Baca data
-- [ ] Perintah `list`
-- [ ] Filter per kategori atau bulan
-- [ ] Kolom kosong ditangani dengan `Option`
+- [x] Perintah `list`
+- [x] Filter per kategori atau bulan
+- [x] Kolom kosong ditangani dengan `Option`
 
 ### Tahap 4: Laporan
 - [ ] Total keseluruhan
