@@ -48,9 +48,9 @@ Centang setelah **kamu sendiri** menyelesaikannya.
 - [x] Kolom kosong ditangani dengan `Option`
 
 ### Tahap 4: Laporan
-- [ ] Total keseluruhan
-- [ ] Total per kategori memakai iterator
-- [ ] Tampilan laporan yang rapi
+- [x] Total keseluruhan
+- [x] Total per kategori memakai iterator
+- [x] Tampilan laporan yang rapi
 
 ### Tahap 5: clap
 - [ ] Subcommand `add`, `list`, `report`

@@ -22,7 +22,7 @@ pub struct ExpenseDb {
     pub note: Option<String>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ExpenseCategory {
     Makan,
     Transport,
