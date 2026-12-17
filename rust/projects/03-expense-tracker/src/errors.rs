@@ -5,6 +5,7 @@ pub enum AppError {
     DatabaseError(String),
     DateParsingError(String),
     InvalidCategory(String),
+    InvalidDateMap(String),
 }
 
 impl fmt::Display for AppError {
@@ -18,6 +19,10 @@ impl fmt::Display for AppError {
                 )
             }
             Self::InvalidCategory(msg) => write!(f, "Kategori {msg} tidak valid"),
+            Self::InvalidDateMap(msg) => writeln!(
+                f,
+                "{msg} tidak valid. Format Penulisan YYYY-MM (Contoh: 2026-12)"
+            ),
         }
     }
 }

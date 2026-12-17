@@ -53,8 +53,8 @@ Centang setelah **kamu sendiri** menyelesaikannya.
 - [x] Tampilan laporan yang rapi
 
 ### Tahap 5: clap
-- [ ] Subcommand `add`, `list`, `report`
-- [ ] Menu bantuan `--help`
+- [x] Subcommand `add`, `list`, `report`
+- [x] Menu bantuan `--help`
 
 ### Tahap 6: Error handling
 - [ ] Custom error `enum`

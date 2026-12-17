@@ -37,3 +37,28 @@ pub fn print_report(data: &[ExpenseDb]) {
     println!("{}", strip);
     println!("{:<10}|{:>24}|", "Total", to_rupiah(total));
 }
+
+pub fn print_list(data: &[ExpenseDb]) {
+    let strip = "-".repeat(58);
+
+    println!("{strip}");
+    println!(
+        "{:<5}|{:<10}|{:<12}|{:<12}|{:>15}",
+        "ID", "Tanggal", "Kategori", "Catatan", "Nominal (Rp.)"
+    );
+    println!("{strip}");
+    for row in data {
+        let note = row.note.as_deref().unwrap_or("-");
+        println!(
+            "{:<5}|{:<10}|{:<12}|{:<12}|{:>15}",
+            row.id,
+            row.date,
+            row.category.to_str(),
+            note,
+            to_rupiah(row.amount_cents)
+        )
+    }
+    println!("{strip}");
+    println!("Total Transaksi : {}", data.len());
+    println!("{strip}");
+}

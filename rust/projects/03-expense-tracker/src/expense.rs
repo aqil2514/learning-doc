@@ -42,12 +42,12 @@ impl ExpenseCategory {
         }
     }
     pub fn from_str(str: &str) -> Result<Self, AppError> {
-        match str {
-            "Belanja" => Ok(Self::Belanja),
-            "Lainnya" => Ok(Self::LainLain),
-            "Makan" => Ok(Self::Makan),
-            "Tagihan" => Ok(Self::Tagihan),
-            "Transport" => Ok(Self::Transport),
+        match str.to_lowercase().as_str() {
+            "belanja" => Ok(Self::Belanja),
+            "lainnya" => Ok(Self::LainLain),
+            "makan" => Ok(Self::Makan),
+            "tagihan" => Ok(Self::Tagihan),
+            "transport" => Ok(Self::Transport),
             _ => Err(AppError::InvalidCategory(String::from(str))),
         }
     }
@@ -78,13 +78,14 @@ pub fn add_expense(conn: &Connection, expense: &Expense) -> Result<(), AppError>
 pub fn list_expenses(
     conn: &Connection,
     category: Option<ExpenseCategory>,
+    month: Option<String>,
 ) -> Result<Vec<ExpenseDb>, AppError> {
     let sql = include_str!("../sql/list_expense.sql");
     let mut data: Vec<ExpenseDb> = vec![];
     let category_sql = category.map(|n| n.to_str());
 
     let mut statement = conn.prepare(sql)?;
-    let rows = statement.query_map((category_sql,), |row| {
+    let rows = statement.query_map((category_sql, month), |row| {
         let id: i64 = row.get("id")?;
         let amount_cents: i64 = row.get("amount_cents")?;
         let category: String = row.get("category")?;
