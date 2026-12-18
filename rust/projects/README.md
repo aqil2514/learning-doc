@@ -8,13 +8,14 @@ Kumpulan project kecil untuk belajar Rust, dikerjakan satu per satu dari yang pa
 |---|---|---|---|
 | [01-todo-cli](01-todo-cli/) | To-do list CLI | `struct`, `enum`, `Result`, `serde`, `clap`, modul, unit test | Selesai (2026-12-13), tahap 9 opsional dilewati |
 | [02-minigrep](02-minigrep/) | Mini `grep` | lifetime, trait, generics, `clap`, `regex` | Selesai (2026-12-14) |
+| [03-expense-tracker](03-expense-tracker/) | Pencatat pengeluaran | `rusqlite`, SQL, iterator, `Option`, error `From` | Selesai (2026-12-18), tahap 8 opsional dilewati |
 
 ## Urutan Belajar
 
 1. To-do list CLI (selesai)
 2. Mini `grep` (`minigrep`) (selesai)
-3. Expense tracker dengan SQLite (berikutnya)
-4. REST API dengan Axum atau Actix
+3. Expense tracker dengan SQLite (selesai)
+4. REST API dengan Axum atau Actix (berikutnya)
 
 Daftar lengkap 22 ide project ada di [CLAUDE.md](CLAUDE.md).
 

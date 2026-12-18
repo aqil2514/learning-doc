@@ -49,4 +49,5 @@ Alternatif: satu Cargo workspace untuk berbagi dependency.
 ## Status
 - `01-todo-cli`: selesai (2026-12-13), tahap 9 opsional dilewati.
 - `02-minigrep`: selesai (2026-12-14).
+- `03-expense-tracker`: selesai (2026-12-18), tahap 8 opsional dilewati.
 - Project lain belum dimulai.
