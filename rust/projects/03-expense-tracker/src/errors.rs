@@ -19,7 +19,7 @@ impl fmt::Display for AppError {
                 )
             }
             Self::InvalidCategory(msg) => write!(f, "Kategori {msg} tidak valid"),
-            Self::InvalidDateMap(msg) => writeln!(
+            Self::InvalidDateMap(msg) => write!(
                 f,
                 "{msg} tidak valid. Format Penulisan YYYY-MM (Contoh: 2026-12)"
             ),

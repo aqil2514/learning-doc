@@ -9,12 +9,19 @@ mod errors;
 mod expense;
 mod reports;
 
-fn main() -> Result<(), AppError> {
+fn main() {
+    if let Err(e) = run() {
+        eprintln!("Error : {e}");
+        std::process::exit(1)
+    }
+}
+
+fn run() -> Result<(), AppError> {
+    let cli = cli::Cli::parse();
     let conn = connection::get_connection()?;
 
     create_table_expense(&conn)?;
 
-    let cli = cli::Cli::parse();
     match cli.commands {
         cli::ExpenseTrackerCli::Add {
             nominal,

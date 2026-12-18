@@ -35,7 +35,7 @@ pub fn map_month(month: Option<String>) -> Result<Option<String>, AppError> {
     match month {
         Some(n) => {
             let with_date = format!("{n}-01");
-            let mapped_date = parse_date(&with_date)?;
+            let mapped_date = parse_date(&with_date).map_err(|_| AppError::InvalidDateMap(n))?;
 
             Ok(Some(mapped_date.format("%Y-%m").to_string()))
         }

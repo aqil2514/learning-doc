@@ -57,9 +57,9 @@ Centang setelah **kamu sendiri** menyelesaikannya.
 - [x] Menu bantuan `--help`
 
 ### Tahap 6: Error handling
-- [ ] Custom error `enum`
-- [ ] `From<rusqlite::Error>`
-- [ ] Pesan error yang jelas untuk pengguna
+- [x] Custom error `enum`
+- [x] `From<rusqlite::Error>`
+- [x] Pesan error yang jelas untuk pengguna
 
 ### Tahap 7: Test dan rapikan
 - [ ] Test dengan database in-memory
