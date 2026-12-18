@@ -42,3 +42,36 @@ pub fn map_month(month: Option<String>) -> Result<Option<String>, AppError> {
         None => Ok(None),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn map_month_valid() {
+        let result = map_month(Some("2026-12".to_string())).unwrap();
+
+        assert_eq!(result, Some("2026-12".to_string()))
+    }
+
+    #[test]
+    fn map_month_bulan_selalu_dua_digit() {
+        let result = map_month(Some("2026-1".to_string())).unwrap().unwrap();
+
+        assert_eq!(result, "2026-01".to_string())
+    }
+
+    #[test]
+    fn map_month_none_hasilkan_none() {
+        let result = map_month(None).unwrap();
+
+        assert_eq!(result, None)
+    }
+
+    #[test]
+    fn map_month_salah_error_invalid_date() {
+        let result = map_month(Some("2026-13".to_string()));
+
+        assert!(matches!(result, Err(AppError::InvalidDateMap(_msg))))
+    }
+}

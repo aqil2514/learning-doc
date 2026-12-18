@@ -12,7 +12,7 @@ pub struct Expense {
     pub note: Option<String>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub struct ExpenseDb {
     pub id: i64,
     pub amount_cents: i64,
@@ -110,4 +110,120 @@ pub fn list_expenses(
     }
 
     Ok(data)
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::connection;
+
+    use super::*;
+
+    #[test]
+    fn jumlah_1_dan_nominal_sama() {
+        let conn = Connection::open_in_memory().unwrap();
+        connection::create_table_expense(&conn).unwrap();
+
+        let dummy = Expense {
+            amount_cents: 25000,
+            category: ExpenseCategory::Makan,
+            date: NaiveDate::from_ymd_opt(2026, 12, 18).unwrap(),
+            note: Some("Nasi padang".to_string()),
+        };
+
+        add_expense(&conn, &dummy).unwrap();
+
+        let list = list_expenses(&conn, None, None).unwrap();
+
+        let expected_data = vec![ExpenseDb {
+            id: 1,
+            amount_cents: 25000,
+            category: ExpenseCategory::Makan,
+            date: NaiveDate::from_ymd_opt(2026, 12, 18).unwrap(),
+            note: Some("Nasi padang".to_string()),
+        }];
+
+        assert_eq!(list.len(), 1);
+        assert_eq!(list, expected_data);
+    }
+
+    fn open_and_write_data() -> Connection {
+        let conn = Connection::open_in_memory().unwrap();
+        connection::create_table_expense(&conn).unwrap();
+
+        let dummies = vec![
+            Expense {
+                amount_cents: 25000,
+                category: ExpenseCategory::Makan,
+                date: NaiveDate::from_ymd_opt(2026, 12, 18).unwrap(),
+                note: Some("Nasi padang".to_string()),
+            },
+            Expense {
+                amount_cents: 100000,
+                category: ExpenseCategory::Belanja,
+                date: NaiveDate::from_ymd_opt(2026, 12, 1).unwrap(),
+                note: Some("Kebutuhan bulanan".to_string()),
+            },
+            Expense {
+                amount_cents: 5000,
+                category: ExpenseCategory::Makan,
+                date: NaiveDate::from_ymd_opt(2026, 11, 30).unwrap(),
+                note: Some("Nasi kuning".to_string()),
+            },
+        ];
+
+        for dummy in dummies {
+            add_expense(&conn, &dummy).unwrap()
+        }
+        conn
+    }
+
+    #[test]
+    fn tanpa_filter_semua_keluar_3() {
+        let conn = open_and_write_data();
+
+        let list = list_expenses(&conn, None, None).unwrap();
+
+        assert_eq!(list.len(), 3)
+    }
+
+    #[test]
+    fn filter_makan_keluar_2() {
+        let conn = open_and_write_data();
+
+        let list: Vec<ExpenseDb> =
+            list_expenses(&conn, Some(ExpenseCategory::Makan), None).unwrap();
+
+        assert_eq!(list.len(), 2);
+        assert!(list.iter().all(|n| n.category == ExpenseCategory::Makan))
+    }
+
+    #[test]
+    fn filter_bulan_2026_12_keluar_2() {
+        let conn = open_and_write_data();
+
+        let list = list_expenses(&conn, None, Some("2026-12".to_string())).unwrap();
+
+        assert_eq!(list.len(), 2);
+        assert!(list.iter().all(|n| {
+            let year = n.date.year();
+            let month = n.date.month();
+            let result = format!("{year}-{month:02}");
+
+            result == "2026-12"
+        }))
+    }
+
+    #[test]
+    fn filter_bulan_2026_12_dan_makan_keluar_1() {
+        let conn = open_and_write_data();
+
+        let list = list_expenses(
+            &conn,
+            Some(ExpenseCategory::Makan),
+            Some("2026-12".to_string()),
+        )
+        .unwrap();
+
+        assert_eq!(list.len(), 1)
+    }
 }

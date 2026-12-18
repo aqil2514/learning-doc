@@ -62,3 +62,36 @@ pub fn print_list(data: &[ExpenseDb]) {
     println!("Total Transaksi : {}", data.len());
     println!("{strip}");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn kasus_puluhan_ribu() {
+        let result = to_rupiah(2500000);
+
+        assert_eq!(&result, "Rp 25000,00")
+    }
+
+    #[test]
+    fn kasus_satu_digit() {
+        let result = to_rupiah(5);
+
+        assert_eq!(&result, "Rp 0,05")
+    }
+
+    #[test]
+    fn kasus_nol() {
+        let result = to_rupiah(0);
+
+        assert_eq!(&result, "Rp 0,00")
+    }
+
+    #[test]
+    fn kasus_negatif() {
+        let result = to_rupiah(-150);
+
+        assert_eq!(&result, "-Rp 1,50")
+    }
+}

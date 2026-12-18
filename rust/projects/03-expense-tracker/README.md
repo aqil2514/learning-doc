@@ -62,11 +62,11 @@ Centang setelah **kamu sendiri** menyelesaikannya.
 - [x] Pesan error yang jelas untuk pengguna
 
 ### Tahap 7: Test dan rapikan
-- [ ] Test dengan database in-memory
-- [ ] Memisahkan logika dari akses database
-- [ ] Memecah kode ke modul
-- [ ] `cargo clippy` bersih dan `cargo fmt` diterapkan
-- [ ] File `*.db` masuk `.gitignore`
+- [x] Test dengan database in-memory
+- [x] Memisahkan logika dari akses database
+- [x] Memecah kode ke modul
+- [x] `cargo clippy` bersih dan `cargo fmt` diterapkan
+- [x] File `*.db` masuk `.gitignore`
 
 ### Tahap 8 (opsional): Pengembangan
 - [ ] Edit dan hapus pengeluaran
